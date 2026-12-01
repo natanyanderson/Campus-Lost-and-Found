@@ -4,8 +4,13 @@
     <title>Items</title>
 </head>
 <body>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/items">View all found items</a> |
+        <a href="/report">Report a found item</a> |
+        <a href="/search">Search for found items</a>
+    </nav>
     <h1>All Items</h1>
-    <a href="/report">Report a found item</a>
     <ul>
     {% for item in found_items %}
         <li>{{ item["name"] }}, {{ item["location"] }}, {{ item["description"] }}, {{ item["date_found"] }}</li>

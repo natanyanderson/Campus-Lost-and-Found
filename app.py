@@ -32,7 +32,15 @@ def report():
         found_items.append(new_item)
         return redirect("/items")
     return render_template("report.html")
-
+@app.route("/search")
+def search():
+    keyword = request.args.get("query", "").lower().strip()
+    results = []
+    if keyword:
+        for item in found_items:
+            if keyword in item["name"].lower() or keyword in item["description"].lower():
+                results.append(item)
+    return render_template("search.html", results=results, keyword=keyword)
 
 if __name__ == "__main__":
     app.run(debug=True)

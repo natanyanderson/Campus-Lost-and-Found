@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search</title>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a> |
+    <a href="/items">View all found items</a> |
+    <a href="/report">Report a found item</a> |
+    <a href="/search">Search for found items</a>
+</nav>
+    <h1>Search items</h1>
+    <form method="GET" action="/search">
+        <input type="text" name="query" required value="{{ keyword }}">
+        <button type="submit">Search</button>
+    </form>
+    {% if keyword %}
+        {% if results %}
+        <ul>
+        {% for item in results %}
+            <li>{{ item["name"] }}: {{ item["description"] }}</li>
+        {% endfor %}
+        </ul>
+        {% else %}
+            <p>No results found.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

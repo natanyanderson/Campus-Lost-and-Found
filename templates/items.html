@@ -5,9 +5,10 @@
 </head>
 <body>
     <h1>All Items</h1>
+    <a href="/report">Report a found item</a>
     <ul>
     {% for item in found_items %}
-        <li>{{ item["name"] }}, {{ item["location"] }}, {{ item["date_found"] }}</li>
+        <li>{{ item["name"] }}, {{ item["location"] }}, {{ item["description"] }}, {{ item["date_found"] }}</li>
     {% endfor %}
     </ul>
 </body>

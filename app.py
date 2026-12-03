@@ -1,6 +1,11 @@
 from flask import Flask,  render_template,request, redirect
+import sqlite3
 
 app = Flask(__name__)
+def get_db_connection():
+    connection = sqlite3.connect("items.db")
+    connection.row_factory = sqlite3.Row
+    return connection
 
 water_bottle = {"name": "water bottle", "description": "pink 32oz owala with flower sticker",
                 "date_found": "2026-10-18", "location": "classroom 42B", "claimed": False}
@@ -17,6 +22,9 @@ def home():
 
 @app.route("/items")
 def items():
+    connection = get_db_connection()
+    found_items = connection.execute("SELECT * FROM items").fetchall()
+    connection.close()
     return render_template("items.html", found_items=found_items)
 
 @app.route("/report", methods=["GET", "POST"])

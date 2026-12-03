@@ -30,14 +30,13 @@ def items():
 @app.route("/report", methods=["GET", "POST"])
 def report():
     if request.method == "POST":
-        new_item = {
-            "name": request.form["name"],
-            "description": request.form["description"],
-            "location": request.form["location"],
-            "date_found": request.form["date_found"],
-            "claimed": False
-        }
-        found_items.append(new_item)
+        connection = get_db_connection()
+        connection.execute(
+            "INSERT INTO items (name, description, date_found, location) VALUES (?, ?, ?, ?)",
+            (request.form["name"], request.form["description"], request.form["date_found"], request.form["location"])
+        )
+        connection.commit()
+        connection.close()
         return redirect("/items")
     return render_template("report.html")
 @app.route("/search")

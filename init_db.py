@@ -1,0 +1,30 @@
+import sqlite3
+
+connection = sqlite3.connect("items.db")
+
+connection.execute("""
+    CREATE TABLE IF NOT EXISTS items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        date_found TEXT NOT NULL,
+        location TEXT NOT NULL,
+        claimed INTEGER NOT NULL DEFAULT 0
+    )
+""")
+
+connection.execute(
+    "INSERT INTO items (name, description, date_found, location) VALUES (?, ?, ?, ?)",
+    ("water bottle", "pink 32oz owala with flower sticker", "2026-10-18", "classroom 42B")
+)
+
+connection.execute(
+    "INSERT INTO items (name, description, date_found, location) VALUES (?, ?, ?, ?)",
+    ("calculator", "texas instrument ti-84 plus ce", "2026-11-09", "classroom 307")
+)
+connection.execute(
+    "INSERT INTO items (name, description, date_found, location) VALUES (?, ?, ?, ?)",
+    ("id card", "school id card with name stephanie lee", "2026-09-24", "3rd floor women's bathroom")
+)
+connection.commit()
+connection.close()

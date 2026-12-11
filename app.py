@@ -1,4 +1,4 @@
-from flask import Flask,  render_template,request, redirect
+from flask import Flask,  render_template,request, redirect, abort
 import sqlite3, os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +45,15 @@ def search():
             if keyword in item["name"].lower() or keyword in item["description"].lower():
                 results.append(item)
     return render_template("search.html", results=results, keyword=keyword)
+
+@app.route("/claim/<int:item_id>")
+def claim(item_id):
+    connection = get_db_connection()
+    item = connection.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+    connection.close()
+    if item is None:
+        abort(404)
+    return render_template("claim.html", item=item)
 
 if __name__ == "__main__":
     app.run(debug=True)

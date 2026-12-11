@@ -16,6 +16,18 @@ connection.execute("""
     )
 """)
 
+connection.execute("""
+    CREATE TABLE IF NOT EXISTS claims (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        item_id INTEGER NOT NULL,
+        claimant_name TEXT NOT NULL,
+        claimant_email TEXT NOT NULL,
+        proof TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending',
+        FOREIGN KEY (item_id) REFERENCES items (id)
+    )
+""")
+
 connection.execute(
     "INSERT INTO items (name, description, date_found, location) VALUES (?, ?, ?, ?)",
     ("water bottle", "pink 32oz owala with flower sticker", "2026-10-18", "classroom 42B")

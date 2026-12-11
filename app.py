@@ -1,9 +1,13 @@
 from flask import Flask,  render_template,request, redirect
-import sqlite3
+import sqlite3, os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "items.db")
 
 app = Flask(__name__)
+
 def get_db_connection():
-    connection = sqlite3.connect("items.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
     return connection
 @app.route("/")

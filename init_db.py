@@ -1,6 +1,9 @@
-import sqlite3
+import sqlite3, os
 
-connection = sqlite3.connect("items.db")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "items.db")
+
+connection = sqlite3.connect(DB_PATH)
 
 connection.execute("""
     CREATE TABLE IF NOT EXISTS items (

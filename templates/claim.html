@@ -12,5 +12,21 @@
     </nav>
     <h1>Claim this item</h1>
     <p>{{ item["name"] }} - {{ item["description"] }}</p>
+    <form method="POST">
+    <p>
+        <label>Name:</label>
+        <input type="text" name="claimant_name" required>
+    </p>
+    <p>
+        <label>Email:</label>
+        <input type="email" name="claimant_email" required>
+    </p>
+    <p>
+        <label>Describe a detail about the item that isn't listed above:</label>
+        <textarea name="proof" required></textarea>
+    </p>
+        <button type="submit">Submit claim</button>
+    </p>
+    </form>
 </body>
 </html>

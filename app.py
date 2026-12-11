@@ -46,13 +46,22 @@ def search():
                 results.append(item)
     return render_template("search.html", results=results, keyword=keyword)
 
-@app.route("/claim/<int:item_id>")
+@app.route("/claim/<int:item_id>", methods=["GET", "POST"])
 def claim(item_id):
     connection = get_db_connection()
     item = connection.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
-    connection.close()
     if item is None:
+        connection.close()
         abort(404)
+    if request.method == "POST":
+        connection.execute(
+            "INSERT INTO claims (item_id, claimant_name, claimant_email, proof) VALUES (?, ?, ?, ?)",
+            (item_id, request.form["claimant_name"], request.form["claimant_email"], request.form["proof"])
+        )
+        connection.commit()
+        connection.close()
+        return redirect("/items")
+    connection.close()
     return render_template("claim.html", item=item)
 
 if __name__ == "__main__":

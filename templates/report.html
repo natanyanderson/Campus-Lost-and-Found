@@ -1,34 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Report an item</title>
-</head>
-<body>
-<nav>
-    <a href="/">Home</a> |
-    <a href="/items">View all found items</a> |
-    <a href="/report">Report a found item</a> |
-    <a href="/search">Search for found items</a>
-</nav>
-<h1>Report an item</h1>
-<form method="POST">
-    <p>
-        <label>Name:</label>
-        <input type="text" name="name" required>
-    </p>
-    <p>
-        <label>Description:</label>
-        <input type="text" name="description" required>
-    </p>
-    <p>
-        <label>Location:</label>
-        <input type="text" name="location" required>
-    </p>
-    <p>
-        <label>Date Found:</label>
-        <input type="date" name="date_found" required>
-    </p>
-    <button type="submit">Add item</button>
-</form>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Report an item{% endblock %}
+{% block body %}
+<form class="panel" method="post">{{token()}}
+<h1>Report a found item</h1>
+<p>These details will be public. Leave out personal information and keep one detail private so the owner can verify it.</p>
+<label>Item name<input name="name" required maxlength="70" placeholder="Blue backpack" value="{{request.form.name}}"></label>
+<label>Location found<input name="location" required maxlength="100" placeholder="Library, second floor" value="{{request.form.location}}"></label>
+<label>Date found<input name="date_found" type="date" required max="{{today}}" value="{{request.form.date_found or today}}"></label>
+<label>Description<textarea name="description" required maxlength="400" placeholder="Color, brand and other visible features">{{request.form.description}}</textarea></label>
+<button>Report item</button> <a href="/">Cancel</a></form>
+{% endblock %}

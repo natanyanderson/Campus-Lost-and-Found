@@ -1,0 +1,15 @@
+<div class="grid">
+{% for item in found_items %}
+<a class="card" href="/claim/{{item.id}}">
+<div class="art {{item.name|art|replace("card","idcard")}}"><svg aria-hidden="true" viewBox="0 0 180 130"><use href="/static/items.svg#{{item.name|art}}"/></svg></div>
+<div class="details">
+<h3>{{item.name}}</h3>
+<div>{{icon('pin')}} {{item.location}}</div>
+<div>{{icon('calendar')}} {{item.date_found|pretty}}</div>
+{% if request.endpoint != 'home' %}<p>{{item.description}}</p>{% endif %}
+<strong>View &amp; claim {{icon('arrow')}}</strong>
+</div></a>
+{% else %}
+<section class="panel"><h2>No items found</h2><p>Try a shorter description or a different location.</p><a href="/items">Browse all items</a></section>
+{% endfor %}
+</div>

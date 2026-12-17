@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Staff review{% endblock %}
+{% block body %}
+{% if not session.staff %}
+<form method="post" class="panel">{{token()}}<h1>Staff review</h1>
+<label>Staff code<input type="password" name="code" required></label><button>Sign in</button></form>
+{% else %}
+<div class="row"><h1>Claims</h1><form method="post">{{token()}}<button name="logout">Sign out</button></form></div>
+{% for c in claims %}
+<form method="post" class="panel">{{token()}}<input type="hidden" name="id" value="{{c.id}}">
+<h2>{{c.name}} · {{c.status|capitalize}}</h2>
+<p>#{{c.item_id}} · {{c.location}} · {{c.date_found|pretty}}</p><p>{{c.description}}</p>
+<hr><b>{{c.claimant_name}} · {{c.claimant_email}}</b><p>{{c.proof}}</p>
+{% if c.status=='pending' %}<p>Approval closes the listing and rejects all other pending claims for this item.</p>
+<button name="decision" value="approved">Approve</button> <button class="reject" name="decision" value="rejected">Reject</button>{% endif %}
+</form>
+{% else %}<p>No claims yet.</p>{% endfor %}
+{% endif %}{% endblock %}

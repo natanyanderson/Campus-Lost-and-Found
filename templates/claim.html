@@ -1,32 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Claim an item</title>
-</head>
-<body>
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/items">View all found items</a> |
-        <a href="/report">Report a found item</a> |
-        <a href="/search">Search for found items</a>
-    </nav>
-    <h1>Claim this item</h1>
-    <p>{{ item["name"] }} - {{ item["description"] }}</p>
-    <form method="POST">
-    <p>
-        <label>Name:</label>
-        <input type="text" name="claimant_name" required>
-    </p>
-    <p>
-        <label>Email:</label>
-        <input type="email" name="claimant_email" required>
-    </p>
-    <p>
-        <label>Describe a detail about the item that isn't listed above:</label>
-        <textarea name="proof" required></textarea>
-    </p>
-        <button type="submit">Submit claim</button>
-    </p>
-    </form>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Claim item{% endblock %}
+{% block body %}
+<form class="panel" method="post">{{token()}}
+<a href="/items">← Found items</a>
+<h1>{{item.name}}</h1>
+<p>{{item.description}}</p>
+<p>{{icon('pin')}} {{item.location}} · {{item.date_found|pretty}}</p>
+<hr><h2>Claim this item</h2>
+<p>Only staff can see your claim details.</p>
+<label>Full name<input name="claimant_name" autocomplete="name" required maxlength="100" value="{{request.form.claimant_name}}"></label>
+<label>Email address<input type="email" name="claimant_email" autocomplete="email" required maxlength="254" value="{{request.form.claimant_email}}"></label>
+<label>Proof of ownership<textarea name="proof" required maxlength="600" placeholder="Describe a detail missing from the listing. Leave out passwords and full ID numbers.">{{request.form.proof}}</textarea></label>
+<button>Submit claim</button> <a href="/items">Cancel</a></form>
+{% endblock %}

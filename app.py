@@ -53,6 +53,9 @@ def claim(item_id):
     if item is None:
         connection.close()
         abort(404)
+    if item["claimed"]:
+        connection.close()
+        abort(404)
     if request.method == "POST":
         connection.execute(
             "INSERT INTO claims (item_id, claimant_name, claimant_email, proof) VALUES (?, ?, ?, ?)",

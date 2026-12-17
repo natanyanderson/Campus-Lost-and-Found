@@ -1,10 +1,12 @@
-from flask import Flask,  render_template,request, redirect, abort
+from flask import Flask, render_template, request, redirect, abort, session
+from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3, os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "items.db")
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(24)
 
 def get_db_connection():
     connection = sqlite3.connect(DB_PATH)
@@ -13,6 +15,57 @@ def get_db_connection():
 @app.route("/")
 def home():
     return render_template("home.html")
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        email = request.form["email"].strip().lower()
+        password = request.form["password"]
+
+        if not email.endswith("@mercy.edu"):
+            return render_template("register.html", error="Please use your @mercy.edu email.")
+        if len(password) < 8:
+            return render_template("register.html", error="Password must be at least 8 characters.")
+
+        connection = get_db_connection()
+        existing = connection.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        if existing is not None:
+            connection.close()
+            return render_template("register.html", error="That email is already registered. Try logging in.")
+
+        connection.execute(
+            "INSERT INTO users (email, password_hash) VALUES (?, ?)",
+            (email, generate_password_hash(password))
+        )
+        connection.commit()
+        connection.close()
+        return redirect("/login")
+    return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"].strip().lower()
+        password = request.form["password"]
+
+        connection = get_db_connection()
+        user = connection.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        connection.close()
+
+        if user is None or not check_password_hash(user["password_hash"], password):
+            return render_template("login.html", error="Incorrect email or password.")
+
+        session["email"] = user["email"]
+        session["role"] = user["role"]
+        return redirect("/")
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")
 
 @app.route("/items")
 def items():
@@ -23,6 +76,8 @@ def items():
 
 @app.route("/report", methods=["GET", "POST"])
 def report():
+    if "email" not in session:
+        return redirect("/login")
     if request.method == "POST":
         connection = get_db_connection()
         connection.execute(
@@ -48,6 +103,8 @@ def search():
 
 @app.route("/claim/<int:item_id>", methods=["GET", "POST"])
 def claim(item_id):
+    if "email" not in session:
+        return redirect("/login")
     connection = get_db_connection()
     item = connection.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
     if item is None:
@@ -69,6 +126,8 @@ def claim(item_id):
 
 @app.route("/staff")
 def staff():
+    if session.get("role") != "staff":
+        abort(403)
     connection = get_db_connection()
     claims = connection.execute("""
         SELECT claims.*, items.name AS item_name
@@ -81,6 +140,8 @@ def staff():
 
 @app.route("/staff/approve/<int:claim_id>", methods=["POST"])
 def approve_claim(claim_id):
+    if session.get("role") != "staff":
+        abort(403)
     connection = get_db_connection()
     claim = connection.execute(
         "SELECT * FROM claims WHERE id = ?", (claim_id,)
@@ -100,6 +161,8 @@ def approve_claim(claim_id):
 
 @app.route("/staff/reject/<int:claim_id>", methods=["POST"])
 def reject_claim(claim_id):
+    if session.get("role") != "staff":
+        abort(403)
     connection = get_db_connection()
     claim = connection.execute(
         "SELECT * FROM claims WHERE id = ?", (claim_id,)

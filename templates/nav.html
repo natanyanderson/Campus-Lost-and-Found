@@ -1,0 +1,16 @@
+<nav>
+    <a href="/">Home</a> |
+    <a href="/items">View all found items</a> |
+    <a href="/report">Report a found item</a> |
+    <a href="/search">Search for found items</a> |
+    {% if session.get("email") %}
+        {% if session.get("role") == "staff" %}
+            <a href="/staff">Staff</a> |
+        {% endif %}
+        Logged in as {{ session["email"] }} |
+        <a href="/logout">Log out</a>
+    {% else %}
+        <a href="/login">Log in</a> |
+        <a href="/register">Register</a>
+    {% endif %}
+</nav>

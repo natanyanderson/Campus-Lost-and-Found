@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+    {% include "nav.html" %}
+    <h1>Create an account</h1>
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <p>
+            <label>Mercy email:</label>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>Password (at least 8 characters):</label>
+            <input type="password" name="password" required>
+        </p>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Log in</a></p>
+</body>
+</html>

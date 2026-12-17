@@ -26,6 +26,16 @@ connection.execute("""
         status TEXT NOT NULL DEFAULT 'pending',
         FOREIGN KEY (item_id) REFERENCES items (id)
     )
+    
+""")
+
+connection.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'student'
+    )
 """)
 
 connection.execute(

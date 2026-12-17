@@ -14,6 +14,12 @@
 {% if claims %}
     {% for claim in claims %}
         <p>{{ claim["item_name"] }}: claimed by {{ claim["claimant_name"] }}.  Email: {{ claim["claimant_email"] }}. Proof: {{ claim["proof"] }} </p>
+        <form method="POST" action="/staff/approve/{{ claim['id'] }}">
+            <button type="submit">Approve</button>
+        </form>
+        <form method="POST" action="/staff/reject/{{ claim['id'] }}">
+            <button type="submit">Reject</button>
+        </form>
     {% endfor %}
 {% else %}
     <p>No pending claims.</p>

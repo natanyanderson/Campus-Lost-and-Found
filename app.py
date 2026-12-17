@@ -76,5 +76,40 @@ def staff():
     connection.close()
     return render_template("staff.html", claims=claims)
 
+@app.route("/staff/approve/<int:claim_id>", methods=["POST"])
+def approve_claim(claim_id):
+    connection = get_db_connection()
+    claim = connection.execute(
+        "SELECT * FROM claims WHERE id = ?", (claim_id,)
+    ).fetchone()
+    if claim is None:
+        connection.close()
+        abort(404)
+    connection.execute(
+        "UPDATE claims SET status = 'approved' WHERE id = ?", (claim_id,)
+    )
+    connection.execute(
+        "UPDATE items SET claimed = 1 WHERE id = ?", (claim["item_id"],)
+    )
+    connection.commit()
+    connection.close()
+    return redirect("/staff")
+
+@app.route("/staff/reject/<int:claim_id>", methods=["POST"])
+def reject_claim(claim_id):
+    connection = get_db_connection()
+    claim = connection.execute(
+        "SELECT * FROM claims WHERE id = ?", (claim_id,)
+    ).fetchone()
+    if claim is None:
+        connection.close()
+        abort(404)
+    connection.execute(
+        "UPDATE claims SET status = 'rejected' WHERE id = ?", (claim_id,)
+    )
+    connection.commit()
+    connection.close()
+    return redirect("/staff")
+
 if __name__ == "__main__":
     app.run(debug=True)

@@ -64,5 +64,17 @@ def claim(item_id):
     connection.close()
     return render_template("claim.html", item=item)
 
+@app.route("/staff")
+def staff():
+    connection = get_db_connection()
+    claims = connection.execute("""
+        SELECT claims.*, items.name AS item_name
+        FROM claims
+        JOIN items ON items.id = claims.item_id
+        WHERE claims.status = 'pending'
+    """).fetchall()
+    connection.close()
+    return render_template("staff.html", claims=claims)
+
 if __name__ == "__main__":
     app.run(debug=True)

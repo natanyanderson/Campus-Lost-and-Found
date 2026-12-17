@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ self.title() }} · Campus Lost &amp; Found</title>
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+{% macro icon(name) %}<svg aria-hidden="true" class="icon"><use href="/static/icons.svg#{{name}}"/></svg>{% endmacro %}
+{% macro token() %}<input type="hidden" name="token" value="{{session.token}}">{% endmacro %}
+{% macro searchbar(sort=false) %}
+<form class="search" action="/search" role="search">
+{{icon('search')}}<input type="search" name="query" maxlength="120" value="{{ keyword|default('') }}" placeholder="Search by item or location" aria-label="Search by item or location">
+{% if sort %}<select name="sort" aria-label="Sort by date"><option value="newest">Newest first</option><option value="oldest" {% if oldest %}selected{% endif %}>Oldest first</option></select>{% endif %}
+<button>Search</button></form>
+{% endmacro %}
+<header><nav class="wrap">
+<a class="brand" href="/"><span>{{icon('logo')}}</span>Campus Lost &amp; Found</a>
+<a class="{{'active' if request.path=='/'}}" href="/">Home</a>
+<a class="{{'active' if request.endpoint=='items'}}" href="/items">Found items</a>
+<a class="button" href="/report">{{icon('plus')}} Report an item</a>
+</nav></header>
+<main class="wrap">
+{% for msg in get_flashed_messages() %}<p class="notice" role="status">{{msg}}</p>{% endfor %}
+{% if error %}<p class="notice error" role="alert">{{error}}</p>{% endif %}
+{% block body %}{% endblock %}
+</main>
+<footer class="wrap"><span>Mercy University · Campus Lost &amp; Found</span><a href="/staff">Staff review {{icon('arrow')}}</a></footer>
+</body></html>

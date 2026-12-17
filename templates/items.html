@@ -1,20 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Items</title>
-</head>
-<body>
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/items">View all found items</a> |
-        <a href="/report">Report a found item</a> |
-        <a href="/search">Search for found items</a>
-    </nav>
-    <h1>All Items</h1>
-    <ul>
-    {% for item in found_items %}
-        <li>{{ item["name"] }}, {{ item["location"] }}, {{ item["description"] }}, {{ item["date_found"] }} - <a href="/claim/{{ item['id'] }}">Claim</a> </li>
-    {% endfor %}
-    </ul>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Found items{% endblock %}
+{% block body %}
+<h1>Found items</h1>
+{{searchbar(true)}}
+<div class="row"><h2>{{ found_items|length }} {{ 'item' if found_items|length==1 else 'items' }} {% if keyword %}matching “{{keyword}}”{% endif %}</h2>{% if keyword %}<a href="/items">Clear search</a>{% endif %}</div>
+{% include "cards.html" %}
+{% endblock %}

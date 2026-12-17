@@ -1,16 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Campus Lost and Found</title>
-</head>
-<body>
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/items">View all found items</a> |
-        <a href="/report">Report a found item</a> |
-        <a href="/search">Search for found items</a>
-    </nav>
-    <h1>Welcome to Campus Lost and Found</h1>
-    <p>This app is meant for Mercy University staff and students to get back lost belongings. You can search found items, view them all, or report one you've found.</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<section class="hero">
+<div class="eyebrow">{{icon('school')}} Mercy University</div>
+<h1>Lost something?</h1>
+<p>Search belongings found around campus.</p>
+{{searchbar()}}
+</section>
+<div class="row"><h2>Recently found</h2><a href="/items">View all items {{icon('arrow')}}</a></div>
+{% include "cards.html" %}
+{% endblock %}

@@ -155,6 +155,10 @@ def approve_claim(claim_id):
     connection.execute(
         "UPDATE items SET claimed = 1 WHERE id = ?", (claim["item_id"],)
     )
+    connection.execute(
+        "UPDATE claims SET status = 'rejected' WHERE item_id = ? AND status = 'pending'",
+        (claim["item_id"],)
+    )
     connection.commit()
     connection.close()
     return redirect("/staff")
